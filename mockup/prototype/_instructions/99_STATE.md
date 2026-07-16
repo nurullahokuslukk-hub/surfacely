@@ -1,0 +1,182 @@
+# TASK-006 aşamalar arası kısa durum
+
+Bu dosya sohbetler arası tek handoff kaynağıdır. Uzun açıklama ekleme; yalnız doğrulanmış sonuçları güncelle.
+
+```yaml
+packet_version: "1.0.1"
+task: "TASK-006"
+scope: "interactive_synthetic_prototype_only"
+phase_01: passed
+phase_02: passed_with_warnings
+phase_03: passed_with_warnings
+phase_04: passed
+phase_05: passed
+phase_06: passed
+phase_07: passed_with_warnings
+current_phase: "07"
+blocked: false
+blocker: null
+logo:
+  source: "mockup/prototype/public/brand/surfacely-mark-source.png"
+  source_sha256: "8564fdb72039aa47e1fb52507a6920755ebced9687ed2d9c639063f54763e414"
+  source_preserved: true
+  final: "mockup/prototype/public/brand/surfacely-mark.png"
+  final_sha256: "087cf8b34aed97d10aed99d586d570ba5effdc8a6a6c7b7cb7c3de6e9565c326"
+  favicon: "mockup/prototype/public/brand/favicon.png"
+  favicon_sha256: "619aced4684d09be26dccbf274ce8c60f8fba66c7e36d44ea8ee868f8165f93a"
+  alpha_verified: true
+  method: "deterministic neutral-bright alpha key (tools/process_logo.py); background-like pixels form exactly 2 connected regions (outer bg + open center hole), no neutral-bright pixels on the coloured/graphite logo body, so no holes are punched"
+  verification: "4 corner alpha = 0; 60.3% transparent; RGBA 1254x1254; shape/proportion/colour unchanged"
+locales:
+  default: "tr"
+  supported: ["tr", "hi"]
+  key_parity: "passed (phase_06: 218 keys each, 0 missing, 0 extra, 0 empty/fallback)"
+  missing_or_fallback_text: 0
+  enforcement: "compile-time (hi typed as Dictionary) + runtime tools/check_locale_parity.mjs"
+  hindi_font: "local Devanagari system stack (Noto Sans Devanagari/Nirmala UI/Kohinoor Devanagari/Devanagari Sangam MN); no runtime web-font request"
+verification:
+  build: passed
+  locale_parity: passed
+  primary_flow_tr: "passed (M01→M02→M03→M04→M05→M06→M07 clicked; F-001 accepted, F-002 edited, F-003 rejected all reflect on cards)"
+  primary_flow_hi: "passed (M01→M11 fully localized in phase_06; 218/218 keys, 0 missing, 0 extra, 0 empty/fallback)"
+  mobile_390: "passed (phase_03 baseline holds; phase_04 re-measured M05 + content-heavy M06 at 390px: documentElement overflowX=0)"
+  desktop_1440: "passed (phase_03 baseline holds; phase_04 re-measured M05 at 1440px: documentElement overflowX=0)"
+  accessibility: "passed (:focus-visible = 2px solid rgb(37,99,235) @2px offset, confirmed via forced pseudo-state on primary button; Settings dialog closes on Escape; M04 steps in aria-live=polite region; whole finding cards are buttons with descriptive aria-label)"
+  no_real_integrations: "passed (performance resource entries: 0 fetch/xhr during full flow; M04 progress is local setTimeout only; label states 'no network request')"
+  phase_06_reverified: "passed — all 17 Aşama-6 acceptance checks independently re-run against the live localhost preview (tr+hi) with 0 proven acceptance failures, so no targeted fix was required; V1 baseline evaluated only for function, not aesthetics"
+  phase_06_build_reverified: "passed (npm run build: tsc --noEmit + vite build, exit 0, 59 modules; dist/ only, gitignored)"
+  phase_06_locale_reverified: "passed (node tools/check_locale_parity.mjs: 218/218 keys, 0 missing, 0 extra, 0 empty/fallback)"
+  phase_06_overflow_reverified: "passed (documentElement scrollWidth−clientWidth = 0 at 1440px on M11 and at 390px on tr M11 + hi M01/M05/M11)"
+  phase_06_focus_reverified: "passed (:focus-visible forced via CDP CSS.forcePseudoState = 2px solid rgb(37,99,235) @2px offset; Settings dialog focuses Close on open, Escape closes and returns focus to the .header__settings trigger)"
+  phase_06_reduce_motion_reverified: "passed (html[data-reduce-motion=true] collapses .btn transition-duration 0.15s→1e-06s; initial pref reads matchMedia)"
+  phase_06_logo_reverified: "passed (/brand/surfacely-mark.png loaded 1254x1254, 4-corner alpha=0 via canvas, rendered top-left at ~16,19px; favicon link=/brand/favicon.png)"
+phase_04_evidence:
+  scope: "M01→M07 clickable main flow only; M08+ deferred to phase_05"
+  flow: "M01 landing (published primary CTA + pre-launch secondary, first value + trust line pre-account) → M02 input (SpeakSprint synthetic demo URL apps.example.com, pre-launch mode selectable) → M03 scope (required/optional/not-requested + English source listing kept lang=en) → M04 simulated processing → M05 three findings → M06 detail → M07 decision"
+  m04_simulated: "explicit 'simulated analysis — no network request' label; timers only; collapses under reduce-motion"
+  m05_no_score: "three synthetic findings, explicit 'no total numeric score' note, no score shown"
+  m06_fields: "six separate fields present: Observation, Evidence, Interpretation, Confidence reason, Recommendation, Missing evidence"
+  decisions: "F-001 accept / F-002 edit (inline editable recommendation) / F-003 reject all produced; badges render on M05 cards and detail head; matches AUDIT_EXAMPLE canonical outcomes"
+  language_preserves_finding: "switching tr↔hi on M06 kept the open finding (F-001) and screen; locale change does not remount the flow subtree"
+  back_and_reset: "Back works (M05→M03, M03→M02, M06→M05, M07→M06 via explicit targets); 'Demoyu sıfırla' remounts flow to M01 and clears decisions; locale/motion prefs kept"
+  fixtures_labeled: "every fixture object carries synthetic/source_type/not_real_user_data; surfaced via SyntheticMetaLine (e.g. source_type=synthetic_audit_example / synthetic_listing_snapshot)"
+  build: "npm run build (tsc --noEmit + vite build) passed"
+phase_05_evidence:
+  scope: "M08→M09→M10→M11 deep track + optional M12 + alternative-states catalog (ALT); M01–M07 core flow, tr/hi, user state preserved unchanged (M05 only gained an optional deep-audit + alt-states entry)"
+  main_path: "M01→M02→M03→M04→M05→(M06→M07 ×3)→M08→M09→M10→M11→M12 walked clickable in localhost preview; deep track shows its own 4-step indicator (Derin analiz 1..4/4) so the core 'Adım x/7' is untouched"
+  m08_export_first: "local synthetic selection only — file speaksprint-demo-project-export.zip; included (project signals mandatory + optional builder_chat_summary / store_outcome_notes toggles) vs excluded (whole account, other projects, raw private chats, password/API key/token); read-only connection disabled/future, no API-key option; reject returns to M05; simulated read-error scenario is a preview branch that never fabricates a result"
+  m09_before_after: "before (listing-only) vs after (selected export); EV-DEMO-01/02/03 synthetic-labelled with English themes kept verbatim as source evidence; F-003 confidence low–medium→high explained via EV-DEMO-02, explicitly 'synthetic consistency, not real-world validation'"
+  m10_outcome_loop: "baseline→recommendation→decision→applied change→outcome per finding; default outcome 'not measured'; only qualitative labels (useful/neutral/negative/ambiguous), no numeric metric/percentage; rejected F-003 shows applied N/A + fixed not-measured; correlation≠causation + illustrative notes shown"
+  m11_data_controls: "see scope, remove export, delete request, closed/future read-only connection; every action changes local UI state only; deletion note states retention/deletion time is an open prod decision, not a legal/production commitment; both confirmations use the keyboard-accessible Dialog"
+  m12_history: "optional post-first-value snapshot; no account required; this-session decisions + a synthetic prior snapshot; time/sync stated as illustrative visual example only"
+  alt_states: "ALT catalog surfaces all seven named states in tr AND hi (verified live in both locales): unsupported_url, insufficient_evidence, low_confidence, export_rejected, read_error, recommendation_rejected, ambiguous_outcome; insufficient_evidence explicitly produces no fabricated result"
+  decisions: "F-001 accept / F-002 edit (inline editable) / F-003 reject produced separately; badges render on M05 cards, reflected in M10 rows and M12 session snapshot; matches AUDIT_EXAMPLE canonical outcomes"
+  language_preserves_selection: "switching tr↔hi on M08 kept the screen and the export selection (optional builder_chat_summary toggle stayed checked); export selection is lifted to flow state so it also persisted across the full M08→…→M12 and back-navigation; locale change also preserved the selected ALT tab"
+  keyboard: "Settings dialog and both M11 confirmation dialogs close on Escape with focus returned to the trigger; confirm executes the local-only state change (remove-export button becomes disabled + status shown)"
+  no_real_integrations: "CDP performance resource entries during full deep flow: 3 total (script + link + img), 0 fetch/xhr; no OAuth/API-key/account/backend; documentElement overflowX=0"
+  build: "npm run build (tsc --noEmit + vite build) passed; 59 modules transformed"
+  locale_parity: "passed (218 keys each, 0 missing, 0 extra, 0 empty/fallback)"
+phase_06_evidence:
+  scope: "independent verification + targeted fix pass only; current UI treated as functional V1 baseline (no visual redesign, no new feature, no new product/scope/dependency decision); prior passed_with_warnings gates (phase_02/03) left unchanged"
+  result: "passed — 17/17 acceptance checks pass; 0 proven acceptance failures; 0 targeted fixes needed; no source file changed under mockup/prototype/"
+  check_01_build: "pass — npm run build exit 0 (tsc --noEmit + vite build, 59 modules; output to dist/ only)"
+  check_02_lint_test: "pass — package.json defines only dev/build/preview; no lint/test script exists, so none to run; tsc --noEmit inside build is the standing type-check gate and passed"
+  check_03_locale_parity: "pass — tools/check_locale_parity.mjs: tr=218, hi=218, missing=0, extra=0, empty/fallback=0; compile-time (hi: Dictionary) also enforces parity"
+  check_04_tr_main_path: "pass — M01→M02(published, synthetic apps.example.com URL)→M03→M04(simulated)→M05→M06(F-001, 6 fields, Adım 6/7)→M07→accept→M05 (card badge='Kabul edildi')→M08(deep)→M09→M10→M11 walked live in tr"
+  check_05_hi_main_path: "pass — full M01→M11 walked live in hi (incl. deep track); language switch on M11 preserved screen+export selection; demo reset kept hi; Devanagari renders without clipping"
+  check_06_viewports: "pass — overflowX=0 at 1440px (M11) and 390px (tr M11 + hi M01/M05/M11); layout centered at max-width 720px"
+  check_07_keyboard_focus_dialog: "pass — all controls are native button/input/textarea (keyboard-operable); whole finding card is a button; :focus-visible outline 2px solid rgb(37,99,235); dialog moves focus in on open, Escape closes and restores focus to trigger; Tab is trapped in Dialog"
+  check_08_reduced_motion: "pass — html[data-reduce-motion=true] collapses animation/transition to ~0 (0.15s→1e-06s); M04 uses shorter timers + static spinner under reduce-motion; initial pref from matchMedia"
+  check_09_logo_favicon: "pass — mark.png loaded 1254x1254, all 4 corners alpha=0 (transparent), rendered top-left (~16,19px) in header; favicon=/brand/favicon.png; logo not repeated on cards"
+  check_10_first_value_pre_account: "pass — M01 shows headline+body+findings promise before any account; no email/password/login/signup input anywhere; account only referenced as 'not required'"
+  check_11_no_total_score: "pass — M05 states 'no total numeric score'; no numeric score/percentage rendered; only qualitative labels; grep found only .score-note class + no-score copy"
+  check_12_export_first_no_apikey: "pass — M08 deep audit is export-first (speaksprint-demo-project-export.zip); read-only connection disabled/future; excludes password/API-key/token; no API-key option; export can be rejected back to M05"
+  check_13_no_fake_network: "pass — src grep: 0 fetch/XHR/WebSocket/OAuth/apiKey/token (only comments asserting their absence); runtime performance entries during full flow: 0 fetch/xhr (dev server serves ~40 ES-module scripts + 1 img; production build bundles to 3 resources)"
+  check_14_no_fake_metrics_or_guarantees: "pass — M09 'synthetic consistency, not real-world validation'; M10 default 'not measured', correlation≠causation + 'no numeric metric/percentage' notes; no outcome guarantee"
+  check_15_synthetic_label_every_screen: "pass — persistent StatusLabel is rendered in AppShell outside the Flow subtree, so it shows on every screen/state; reinforced per-screen by synthetic notes / SyntheticMetaLine / preview tags"
+  check_16_real_person_data_secret_scan: "pass — no emails, secrets, API tokens (sk-/ghp_/AKIA/BEGIN), phone numbers or passwords in src; only URL is RFC-2606 example domain apps.example.com; all fixtures carry synthetic/not_real_user_data markers"
+  check_17_root_canonical_unchanged: "pass — all root *.md, docs/**/*.md and mockup/fixtures/*.md retain 2026-07-13 mtimes (untouched this session); only mockup/prototype/_instructions/99_STATE.md updated; build output (dist/, node_modules) is gitignored; no canonical/scope/dependency change"
+commands:
+  - "cd mockup/prototype && npm install"
+  - "cd mockup/prototype && npm run build"
+  - "cd mockup/prototype && node tools/check_locale_parity.mjs"
+files_created:
+  - "mockup/prototype/package.json"
+  - "mockup/prototype/tsconfig.json"
+  - "mockup/prototype/vite.config.ts"
+  - "mockup/prototype/index.html"
+  - "mockup/prototype/.gitignore"
+  - "mockup/prototype/README.md"
+  - "mockup/prototype/src/main.tsx"
+  - "mockup/prototype/src/app/AppShell.tsx"
+  - "mockup/prototype/src/screens/M01Placeholder.tsx"
+  - "mockup/prototype/src/styles/global.css"
+  - "mockup/prototype/src/components/index.ts"
+  - "mockup/prototype/src/data/index.ts"
+  - "mockup/prototype/src/i18n/tr.ts"
+  - "mockup/prototype/src/i18n/hi.ts"
+  - "mockup/prototype/src/i18n/index.tsx"
+  - "mockup/prototype/src/components/Header.tsx"
+  - "mockup/prototype/src/components/SettingsPanel.tsx"
+  - "mockup/prototype/src/components/StatusLabel.tsx"
+  - "mockup/prototype/src/components/Dialog.tsx"
+  - "mockup/prototype/public/brand/surfacely-mark.png"
+  - "mockup/prototype/public/brand/favicon.png"
+  - "mockup/prototype/tools/process_logo.py"
+  - "mockup/prototype/tools/check_locale_parity.mjs"
+  - "mockup/prototype/src/app/flow.ts (phase_04: screen ids, step map, back targets, decisions)"
+  - "mockup/prototype/src/components/FlowNav.tsx (phase_04)"
+  - "mockup/prototype/src/components/DecisionBadge.tsx (phase_04)"
+  - "mockup/prototype/src/components/SyntheticMetaLine.tsx (phase_04)"
+  - "mockup/prototype/src/components/FindingCard.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M01Landing.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M02ProjectInput.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M03Scope.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M04Processing.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M05Summary.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M06FindingDetail.tsx (phase_04)"
+  - "mockup/prototype/src/screens/M07Decision.tsx (phase_04)"
+  - "mockup/prototype/src/screens/index.ts (phase_04 screen barrel)"
+  - "mockup/prototype/src/screens/M08DeepExport.tsx (phase_05: export-first deep audit entry + simulated read-error)"
+  - "mockup/prototype/src/screens/M09Comparison.tsx (phase_05: before/after + EV-DEMO signals + F-003 confidence delta)"
+  - "mockup/prototype/src/screens/M10Outcome.tsx (phase_05: recommendation→change→outcome loop, not-measured default)"
+  - "mockup/prototype/src/screens/M11DataControls.tsx (phase_05: data/connection controls + keyboard confirm dialogs)"
+  - "mockup/prototype/src/screens/M12History.tsx (phase_05: optional account-free history snapshot)"
+  - "mockup/prototype/src/screens/AltStates.tsx (phase_05: seven alternative-state catalog, tr+hi)"
+files_modified:
+  - "mockup/prototype/src/main.tsx (wrap in I18nProvider)"
+  - "mockup/prototype/src/app/AppShell.tsx (header + status label + demo reset key)"
+  - "mockup/prototype/src/screens/M01Placeholder.tsx (localized copy)"
+  - "mockup/prototype/src/components/index.ts (component barrel)"
+  - "mockup/prototype/src/styles/global.css (theme, responsive, Devanagari, reduce-motion, clip)"
+  - "mockup/prototype/index.html (favicon -> processed favicon.png)"
+  - "mockup/prototype/README.md (phase 3 note)"
+  - "mockup/prototype/.gitignore (ignore build-tool venv)"
+  - "mockup/prototype/src/i18n/index.ts -> replaced by src/i18n/index.tsx"
+  - "mockup/prototype/src/app/AppShell.tsx (phase_04: M01→M07 flow orchestration inside demo-reset-keyed subtree)"
+  - "mockup/prototype/src/data/index.ts (phase_04: typed synthetic fixtures — demoProject, listing, findings F-001/F-002/F-003)"
+  - "mockup/prototype/src/i18n/tr.ts (phase_04: M01–M07 + findings + decision copy)"
+  - "mockup/prototype/src/i18n/hi.ts (phase_04: mirrored M01–M07 + findings + decision copy)"
+  - "mockup/prototype/src/components/index.ts (phase_04: export FlowNav/DecisionBadge/SyntheticMetaLine/FindingCard)"
+  - "mockup/prototype/src/styles/global.css (phase_04: flow screen + component styles, btn--primary, sr-only)"
+  - "mockup/prototype/src/screens/M01Placeholder.tsx (phase_04: DELETED, replaced by M01Landing)"
+  - "mockup/prototype/src/app/flow.ts (phase_05: deep+ALT screen ids, deep step map, back targets, export/scenario/outcome/alt-state types)"
+  - "mockup/prototype/src/data/index.ts (phase_05: EV-DEMO-01/02/03 export signals, demoExport, optional export data types, F-003 corroborating signal)"
+  - "mockup/prototype/src/app/AppShell.tsx (phase_05: M08–M12 + ALT routing; export selection/scenario lifted to flow state)"
+  - "mockup/prototype/src/screens/M05Summary.tsx (phase_05: optional deep-audit + alternative-states entry appended)"
+  - "mockup/prototype/src/components/FlowNav.tsx (phase_05: optional total + track label; core /7 track unchanged)"
+  - "mockup/prototype/src/screens/index.ts (phase_05: export M08–M12 + AltStates)"
+  - "mockup/prototype/src/i18n/tr.ts (phase_05: nav deep/history/alt, m05 deep entry, m08–m12 + alt copy)"
+  - "mockup/prototype/src/i18n/hi.ts (phase_05: mirrored m08–m12 + alt copy)"
+  - "mockup/prototype/src/styles/global.css (phase_05: deep-audit + alternative-states styles)"
+warnings:
+  - "npm audit: 1 moderate (esbuild) + 1 high (vite), single dev-server-only advisory GHSA-67mh-4wv8-2f99; build passed and no-network prototype runtime unaffected; fix requires vite@8 breaking upgrade, deferred (dependency upgrade out of Aşama 3 scope)"
+  - "Hindi renders via a local Devanagari system-font stack, not a bundled font (no dep added, no runtime web-font request per instruction); verified rendering on macOS, but a host lacking any Devanagari font would show fallback glyphs"
+  - "Responsive/overflow gates verified on the localhost preview (127.0.0.1, not exposed externally) with emulated 1440 and 390 viewports; horizontal overflow measured programmatically as 0; the physical Cursor browser panel is narrower than 1440 so wide screenshots show only the left region"
+  - "phase_06: verification run against the Vite dev server, where each ES module loads as a separate script (~40 script resources observed); this is dev-time module serving, NOT application network calls — 0 fetch/xhr and no API/OAuth in any mode (production build bundles to 3 resources per phase_05). phase_06 introduced no new warnings and preserved the prior npm audit / Devanagari / localhost-preview warnings above; the npm audit vite/esbuild advisory remains open by design (dependency upgrade out of scope)"
+documentation_delta:
+  - "V1 MOCKUP_COPY.md remains an English reference input; V2 must establish a canonical tr/hi copy contract before V2 implementation."
+```
+
+İzinli durumlar: `pending`, `in_progress`, `passed`, `passed_with_warnings`, `failed`.
+

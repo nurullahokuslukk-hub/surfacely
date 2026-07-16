@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surfacely — Synthetic Mockup Prototype</title>
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var market = (params.get("market") || "").toLowerCase();
+          var lang = "hi";
+          if (market === "in") {
+            var india = localStorage.getItem("surfacely.prototype.locale.india.v1");
+            lang = india === "hi" ? "hi" : "en-IN";
+          } else {
+            var base = localStorage.getItem("surfacely.prototype.locale.v3");
+            lang = base === "tr" ? "tr" : "hi";
+          }
+          document.documentElement.lang = lang;
+        } catch (e) {
+          document.documentElement.lang = "en-IN";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

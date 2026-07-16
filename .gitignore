@@ -1,0 +1,30 @@
+# Dependencies and build
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Test / Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Vercel / local secrets
+.vercel/
+.private_vercel_link/
+.env
+.env.*
+!.env.example
+*.local
+
+# Packages and sidecars (delivered outside git)
+*.zip
+*.sha256
+
+# OS / AppleDouble
+.DS_Store
+__MACOSX/
+._*
+
+# Local tooling
+.venv-imgtool/

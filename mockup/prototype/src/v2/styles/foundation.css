@@ -1,0 +1,10 @@
+/* V2 styles entry — imported once from main.tsx */
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+@import "./tokens.css";
+@import "./components.css";
+@import "./ma.css";
+@import "./marketing.css";
+@import "./site.css";
+@import "./product.css";
+@import "./analysis.css";

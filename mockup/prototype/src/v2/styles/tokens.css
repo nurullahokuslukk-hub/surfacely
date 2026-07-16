@@ -1,0 +1,341 @@
+/**
+ * Surfacely V2 design tokens — literal colors live here only.
+ * V2.6: light MobileAction-inspired enterprise SaaS palette.
+ */
+.v2-theme {
+  /* Canvas & surfaces */
+  --v2-canvas: #f5f7fa;
+  --v2-surface-1: #ffffff;
+  --v2-surface-2: #f9fafb;
+  --v2-surface-3: #f3f4f6;
+
+  /* Text */
+  --v2-text-primary: #111827;
+  --v2-text-secondary: #4b5563;
+  /* WCAG AA ≥4.5:1 on white/canvas and surface-3 */
+  --v2-text-muted: #52525b;
+
+  /* Borders */
+  --v2-border-subtle: #e5e7eb;
+  --v2-border-strong: #d1d5db;
+
+  /* Focus & brand — #1d4ed8 gives ≥4.5:1 with white button text (was #2f6bff ≈4.49:1) */
+  --v2-focus: #2563eb;
+  --v2-brand: #1d4ed8;
+  --v2-brand-strong: #1e3a8a;
+
+  /* Accent roles — text-safe on light tinted surfaces */
+  --v2-accent-cyan: #0369a1;
+  --v2-accent-blue: #1d4ed8;
+  --v2-accent-violet: #4f46e5;
+  --v2-accent-coral: #c2410c;
+  --v2-accent-lime: #047857;
+
+  /* Semantic — AA on white and on *-bg tints */
+  --v2-success: #047857;
+  --v2-success-bg: rgb(4 120 87 / 0.1);
+  --v2-warning: #92400e;
+  --v2-warning-bg: rgb(146 64 14 / 0.1);
+  --v2-danger: #b91c1c;
+  --v2-danger-bg: rgb(185 28 28 / 0.08);
+  --v2-info: #1d4ed8;
+  --v2-info-bg: rgb(29 78 216 / 0.08);
+  --v2-info-border: rgb(47 107 255 / 0.25);
+
+  /* Derived surfaces */
+  --v2-brand-bg: rgb(47 107 255 / 0.08);
+  --v2-analysis-beam: linear-gradient(90deg, #2f6bff, #0ea5e9);
+  --v2-success-border: rgb(18 183 106 / 0.35);
+  --v2-warning-border: rgb(245 158 11 / 0.35);
+  --v2-violet-bg: rgb(99 102 241 / 0.08);
+  --v2-violet-border: rgb(99 102 241 / 0.25);
+  --v2-backdrop: rgb(17 24 39 / 0.45);
+  --v2-grid-glow: rgb(47 107 255 / 0.06);
+  --v2-mesh-spot: rgb(156 163 175 / 0.08);
+  --v2-mesh-stripe: rgb(229 231 235 / 0.5);
+
+  /* Typography */
+  --v2-font-display: "Avenir Next", "Segoe UI Variable", "Trebuchet MS", "Century Gothic", sans-serif;
+  --v2-font-body: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+  --v2-font-label: "Avenir Next", "Segoe UI", sans-serif;
+  --v2-font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --v2-font-devanagari: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Kohinoor Devanagari", "Avenir Next", sans-serif;
+
+  --v2-text-display: clamp(1.75rem, 3vw, 2.75rem);
+  --v2-text-heading: 1.35rem;
+  --v2-text-body: 1rem;
+  --v2-text-label: 0.875rem;
+  --v2-text-mono: 0.8125rem;
+  --v2-leading-body: 1.6;
+  --v2-leading-devanagari: 1.7;
+
+  /* Spacing */
+  --v2-space-1: 0.25rem;
+  --v2-space-2: 0.5rem;
+  --v2-space-3: 0.75rem;
+  --v2-space-4: 1rem;
+  --v2-space-5: 1.25rem;
+  --v2-space-6: 1.5rem;
+  --v2-space-8: 2rem;
+  --v2-space-10: 2.5rem;
+
+  /* Radius */
+  --v2-radius-sm: 0.375rem;
+  --v2-radius-md: 0.5rem;
+  --v2-radius-lg: 0.75rem;
+  --v2-radius-pill: 999px;
+
+  /* Shadow */
+  --v2-shadow-sm: 0 1px 2px rgb(17 24 39 / 0.06);
+  --v2-shadow-md: 0 4px 16px rgb(17 24 39 / 0.08);
+  --v2-shadow-glow: 0 0 0 1px rgb(47 107 255 / 0.2), 0 8px 24px rgb(47 107 255 / 0.12);
+
+  /* Container */
+  --v2-container-max: 72rem;
+  --v2-container-pad: 1.25rem;
+
+  /* Z-index */
+  --v2-z-rail: 10;
+  --v2-z-topbar: 20;
+  --v2-z-inspector: 30;
+  --v2-z-dialog: 100;
+
+  /* Motion */
+  --v2-duration-fast: 120ms;
+  --v2-duration-normal: 220ms;
+  --v2-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* MA workspace chrome */
+  --v2-ma-icon-rail-w: 3.5rem;
+  --v2-ma-side-nav-w: 13.5rem;
+  --v2-ma-topbar-h: 3.25rem;
+  --v2-ma-app-header-h: 4.5rem;
+  --v2-on-brand: #ffffff;
+
+  /* Demo project icons on --v2-on-brand (#fff): WCAG AA ≥4.5:1 contrast ratios
+   * speaksprint #1d4ed8 → 6.70:1 | orbitkit #6d28d9 → 7.10:1 | nimbus #c2410c → 5.18:1 */
+  --v2-project-speaksprint: #1d4ed8;
+  --v2-project-orbitkit: #6d28d9;
+  --v2-project-nimbus: #c2410c;
+  --v2-mkt-frame-blue: #3b82f6;
+  --v2-mkt-frame-blue-fade: rgb(59 130 246 / 0.35);
+  --v2-mkt-orange: #c2410c;
+
+  /* Marketing extras */
+  --v2-mkt-navy: #000521;
+  --v2-mkt-navy-strong: #111827;
+  --v2-mkt-banner-bg: #111827;
+  --v2-mkt-banner-fg: #f9fafb;
+  --v2-mkt-orange-soft: #ea580c;
+  --v2-mkt-frame-blue-soft: #60a5fa;
+  --v2-success-soft: #059669;
+  --v2-analysis-frame-shadow: 0 12px 40px rgb(59 130 246 / 0.12);
+  --v2-mkt-chart-fade: linear-gradient(180deg, rgb(59 130 246 / 0.15), transparent);
+  --v2-ws-chart-fade: linear-gradient(180deg, rgb(47 107 255 / 0.12), transparent);
+}
+
+.v2-theme {
+  color: var(--v2-text-primary);
+  background: var(--v2-canvas);
+  font-family: var(--v2-font-body);
+  font-size: var(--v2-text-body);
+  line-height: var(--v2-leading-body);
+  min-height: 100%;
+}
+
+/**
+ * Hindi: redirect ALL typography tokens to the bundled Devanagari stack.
+ * Descendants that set `font-family: var(--v2-font-display|body|label)` must
+ * not reintroduce a Latin-only chain (tofu / missing glyphs on Linux Chromium).
+ */
+.v2-theme:lang(hi),
+.v2-theme [lang="hi"] {
+  --v2-font-display: var(--v2-font-devanagari);
+  --v2-font-body: var(--v2-font-devanagari);
+  --v2-font-label: var(--v2-font-devanagari);
+  line-height: var(--v2-leading-devanagari);
+  font-family: var(--v2-font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-theme {
+    --v2-duration-fast: 0ms;
+    --v2-duration-normal: 0ms;
+  }
+}
+
+html[data-reduce-motion="true"] .v2-theme {
+  --v2-duration-fast: 0ms;
+  --v2-duration-normal: 0ms;
+}
+
+.v2-theme *,
+.v2-theme *::before,
+.v2-theme *::after {
+  box-sizing: border-box;
+}
+
+.v2-theme :focus-visible {
+  outline: 2px solid var(--v2-focus);
+  outline-offset: 2px;
+}
+
+.v2-skip-link {
+  position: absolute;
+  left: var(--v2-space-4);
+  top: var(--v2-space-4);
+  z-index: calc(var(--v2-z-dialog) + 1);
+  padding: var(--v2-space-2) var(--v2-space-4);
+  background: var(--v2-surface-1);
+  border-radius: var(--v2-radius-sm);
+  color: var(--v2-text-primary);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--v2-duration-fast) var(--v2-ease-out);
+  box-shadow: var(--v2-shadow-sm);
+}
+
+.v2-skip-link:focus {
+  transform: translateY(0);
+}
+
+.v2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.v2-grid-bg {
+  background-color: var(--v2-canvas);
+  background-image: radial-gradient(
+    ellipse 70% 45% at 12% -10%,
+    var(--v2-grid-glow),
+    transparent 55%
+  );
+}
+
+/** SITE_HOME — V2.7 pure-white MA marketing */
+.v2-theme.v2-site-theme {
+  --v2-canvas: #ffffff;
+  --v2-surface-1: #ffffff;
+  --v2-surface-2: #f9fafb;
+  --v2-surface-3: #f3f4f6;
+
+  --v2-text-primary: #111827;
+  --v2-text-secondary: #4b5563;
+  /* WCAG AA ≥4.5:1 on white/canvas and surface-3 */
+  --v2-text-muted: #52525b;
+  --v2-mkt-navy: #000521;
+  --v2-mkt-navy-strong: #111827;
+  --v2-mkt-orange: #c2410c;
+  --v2-mkt-frame-blue: #3b82f6;
+
+  --v2-border-subtle: #e5e7eb;
+  --v2-border-strong: #d1d5db;
+
+  --v2-focus: #2563eb;
+  --v2-brand: #000521;
+  --v2-brand-strong: #111827;
+
+  --v2-accent-cyan: #0369a1;
+  --v2-accent-blue: #1d4ed8;
+  --v2-accent-violet: #4f46e5;
+  --v2-accent-coral: #c2410c;
+  --v2-accent-lime: #047857;
+
+  --v2-success: #047857;
+  --v2-success-bg: rgb(4 120 87 / 0.1);
+  --v2-warning: #92400e;
+  --v2-warning-bg: rgb(146 64 14 / 0.1);
+  --v2-danger: #b91c1c;
+  --v2-danger-bg: rgb(185 28 28 / 0.08);
+  --v2-info: #1d4ed8;
+  --v2-info-bg: rgb(29 78 216 / 0.08);
+  --v2-info-border: rgb(47 107 255 / 0.25);
+
+  --v2-brand-bg: rgb(47 107 255 / 0.08);
+  --v2-success-border: rgb(18 183 106 / 0.35);
+  --v2-warning-border: rgb(245 158 11 / 0.35);
+  --v2-violet-bg: rgb(99 102 241 / 0.08);
+  --v2-violet-border: rgb(99 102 241 / 0.25);
+  --v2-backdrop: rgb(17 24 39 / 0.45);
+  --v2-grid-glow: rgb(47 107 255 / 0.05);
+  --v2-mesh-spot: rgb(156 163 175 / 0.06);
+  --v2-mesh-stripe: rgb(243 244 246 / 0.8);
+
+  --v2-shadow-sm: 0 1px 2px rgb(17 24 39 / 0.06);
+  --v2-shadow-md: 0 8px 32px rgb(17 24 39 / 0.08);
+  --v2-shadow-glow: 0 0 0 1px rgb(47 107 255 / 0.15), 0 12px 32px rgb(47 107 255 / 0.1);
+
+  --v2-radius-sm: 0.375rem;
+  --v2-radius-md: 0.5rem;
+  --v2-radius-lg: 0.75rem;
+
+  --v2-container-max: 76rem;
+
+  --v2-site-header-bg: rgb(255 255 255 / 0.95);
+  --v2-site-tint-cyan: rgb(14 165 233 / 0.08);
+  --v2-site-tint-violet: rgb(99 102 241 / 0.08);
+  --v2-site-tint-coral: rgb(249 115 22 / 0.08);
+  --v2-site-tint-lime: rgb(18 183 106 / 0.08);
+  --v2-site-tint-blue: rgb(47 107 255 / 0.08);
+  --v2-site-gradient-brand: linear-gradient(135deg, #2f6bff, #1d4ed8);
+  --v2-site-gradient-soft: linear-gradient(160deg, rgb(47 107 255 / 0.06), rgb(14 165 233 / 0.06));
+  --v2-site-glow-violet: rgb(99 102 241 / 0.08);
+  --v2-site-glow-cyan: rgb(14 165 233 / 0.08);
+  --v2-site-glow-coral: rgb(249 115 22 / 0.06);
+  --v2-site-mock-rail: #f9fafb;
+  --v2-site-mock-rail-text: #111827;
+  --v2-site-mock-rail-muted: #6b7280;
+  --v2-site-mock-canvas: #ffffff;
+  --v2-site-mock-selected: rgb(47 107 255 / 0.08);
+  --v2-site-dot: rgb(229 231 235 / 0.9);
+  --v2-site-on-brand: #ffffff;
+  --v2-site-ink: #111827;
+  --v2-site-amber: #2f6bff;
+  --v2-site-shape: rgb(47 107 255 / 0.06);
+  --v2-site-shape-strong: rgb(99 102 241 / 0.08);
+  --v2-site-ide-canvas: #ffffff;
+  --v2-site-ide-inspector: #f9fafb;
+  --v2-site-ide-row-accent: linear-gradient(90deg, rgb(47 107 255 / 0.35), rgb(14 165 233 / 0.25));
+  --v2-site-ide-block: rgb(47 107 255 / 0.1);
+  --v2-site-ide-block-soft: rgb(14 165 233 / 0.08);
+  --v2-site-ide-line: rgb(229 231 235 / 0.9);
+  --v2-site-ide-fill: rgb(243 244 246 / 0.9);
+  --v2-site-ide-chrome-line: rgb(229 231 235 / 0.9);
+  --v2-site-paper: #ffffff;
+  --v2-site-paper-ink: #111827;
+  --v2-site-paper-muted: #6b7280;
+  --v2-site-paper-wash: rgb(47 107 255 / 0.04);
+  --v2-site-paper-mint: #12b76a;
+  --v2-site-paper-mint-bg: rgb(18 183 106 / 0.1);
+  --v2-site-paper-mint-border: rgb(18 183 106 / 0.25);
+  --v2-site-paper-edge: rgb(229 231 235 / 0.9);
+  --v2-site-console-fill: rgb(249 250 251 / 0.9);
+  --v2-site-console-border: rgb(229 231 235 / 0.9);
+}
+
+/** Workspace — light MA console */
+.v2-theme.v2-workspace-command {
+  --v2-canvas: #f5f7fa;
+  --v2-surface-1: #ffffff;
+  --v2-surface-2: #f9fafb;
+  --v2-surface-3: #f3f4f6;
+  --v2-brand: #1d4ed8;
+  --v2-brand-strong: #1e3a8a;
+  --v2-focus: #2563eb;
+  --v2-accent-coral: #c2410c;
+  --v2-text-primary: #111827;
+  --v2-grid-glow: rgb(47 107 255 / 0.05);
+  --v2-mesh-spot: rgb(156 163 175 / 0.06);
+  --v2-mesh-stripe: rgb(229 231 235 / 0.45);
+  --v2-ws-hex-coral-bg: rgb(249 115 22 / 0.08);
+  --v2-ws-hex-cyan-bg: rgb(14 165 233 / 0.08);
+  --v2-brand-bg: rgb(47 107 255 / 0.08);
+}

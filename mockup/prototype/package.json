@@ -1,0 +1,41 @@
+{
+  "name": "surfacely-speaksprint-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "description": "Surfacely SpeakSprint interactive synthetic prototype (TASK-006). Local-only, no network, no real integrations.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run && node tools/check_v2_css_custom_properties.mjs && node tools/check_v2_color_literals.mjs && node tools/check_v2_locale_parity.mjs && node tools/check_locale_parity.mjs && node tools/check_v2_current_flow_auth_debt.mjs && node tools/check_v2_enin_language_purity.mjs",
+    "test:e2e": "playwright test --config=playwright.config.ts",
+    "test:a11y": "playwright test --config=playwright.a11y.config.ts",
+    "test:browsers": "playwright install chromium",
+    "test:ci": "npm run build && npm test && npm run test:e2e && npm run test:a11y"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-devanagari": "^5.2.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "axe-core": "^4.10.3",
+    "esbuild": "^0.28.1",
+    "jsdom": "^27.4.0",
+    "playwright": "^1.52.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.3",
+    "vitest": "^3.2.4"
+  }
+}
